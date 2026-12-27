@@ -1,0 +1,30 @@
+# Original classic histogram alert rules used by the bucket-shift synthetic suite.
+# Companion files: latency-native.yml (naive rewrite) and latency-or.yml (or-fallback).
+groups:
+  - name: bucket-shift-latency-classic
+    rules:
+      - record: job:http_request_duration_seconds:p95
+        expr: |
+          histogram_quantile(0.95, sum by (le, job) (
+            rate(http_request_duration_seconds_bucket{job="api"}[5m])
+          ))
+      - alert: APIHighLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum by (le, job) (
+            rate(http_request_duration_seconds_bucket{job="api"}[5m])
+          )) > 1
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 request latency above 1s"
+      - alert: APIFastFractionLow
+        expr: |
+          (
+            sum by (job) (rate(http_request_duration_seconds_bucket{job="api", le="0.5"}[5m]))
+            /
+            sum by (job) (rate(http_request_duration_seconds_count{job="api"}[5m]))
+          ) < 0.99
+        labels:
+          severity: warning
+        annotations:
+          summary: "fast request fraction below 0.99"

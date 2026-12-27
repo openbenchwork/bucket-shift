@@ -1,0 +1,17 @@
+rule_files:
+- rules.yml
+evaluation_interval: 1m
+tests:
+- interval: 1m
+  input_series:
+  - series: http_request_duration_seconds_bucket{job="api",le="0.5"}
+    values: 1 2 3
+  - series: http_request_duration_seconds_count{job="api"}
+    values: 1 2 3
+  - series: http_request_duration_seconds{job="api"}
+    values: '{{schema:0 sum:0.5 count:2 buckets:[2] offset:-2}} {{schema:0 sum:1 count:4 buckets:[4] offset:-2}} {{schema:0
+      sum:1.5 count:6 buckets:[6] offset:-2}}'
+  alert_rule_test:
+  - eval_time: 2m
+    alertname: APIFastFractionLow
+    exp_alerts: []

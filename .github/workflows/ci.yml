@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: offline (lint, unit, build, corpus hashes)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.32"
+          enable-cache: true
+      - name: Sync locked environment
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Offline tests
+        run: uv run pytest -m "not live" -q
+      - name: Verify pinned corpus sha256
+        run: |
+          uv run python scripts/fetch_corpus.py
+          git diff --exit-code corpus/
+      - name: Build wheel and sdist
+        run: uv build
+
+  live:
+    name: live (pinned promtool v3.17.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.32"
+          enable-cache: true
+      - name: Sync locked environment
+        run: uv sync --locked
+      - name: Install pinned promtool
+        run: uv run bucket-shift install-promtool
+      - name: Show versions
+        run: uv run bucket-shift version
+      - name: Full test suite (live promtool tests included)
+        run: uv run pytest -q
+      - name: Regenerate reports and fixtures deterministically
+        run: uv run bucket-shift all > /dev/null
+      - name: Check generated artifacts are up to date
+        run: |
+          git status --short
+          git diff --exit-code reports/ fixtures/

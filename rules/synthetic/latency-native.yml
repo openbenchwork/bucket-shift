@@ -1,0 +1,27 @@
+# Naive suffix-drop rewrite of latency-classic.yml for native histograms.
+groups:
+  - name: bucket-shift-latency-native
+    rules:
+      - record: job:http_request_duration_seconds:p95
+        expr: |
+          histogram_quantile(0.95, sum by (job) (
+            rate(http_request_duration_seconds{job="api"}[5m])
+          ))
+      - alert: APIHighLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum by (job) (
+            rate(http_request_duration_seconds{job="api"}[5m])
+          )) > 1
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 request latency above 1s"
+      - alert: APIFastFractionLow
+        expr: |
+          histogram_fraction(0, 0.5, sum by (job) (
+            rate(http_request_duration_seconds{job="api"}[5m])
+          )) < 0.99
+        labels:
+          severity: warning
+        annotations:
+          summary: "fast request fraction below 0.99"

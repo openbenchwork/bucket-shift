@@ -1,0 +1,212 @@
+{
+  "fixtures": [
+    {
+      "slug": "m1-or-shadow-quantile-false-negative",
+      "title": "or-fallback p95 alert silently ignores the slow native replica during partial rollout",
+      "mechanism": "M1_or_precedence_shadowing",
+      "bug_kind": "false_negative",
+      "scenario": "partial_rollout",
+      "eval_time": "2m",
+      "alertname": "APIHighLatencyP95",
+      "expected_firing": true,
+      "buggy_firing": false,
+      "input_series_count": 3,
+      "minimization_checks": 15,
+      "provenance": "synthetic migration pattern from Prometheus #17419 (`A or B`); no public rule text copied",
+      "files": [
+        "fixtures/m1-or-shadow-quantile-false-negative/rules.yml",
+        "fixtures/m1-or-shadow-quantile-false-negative/test.yml",
+        "fixtures/m1-or-shadow-quantile-false-negative/README.md"
+      ],
+      "verification": {
+        "slug": "m1-or-shadow-quantile-false-negative",
+        "returncode": 1,
+        "failed_as_expected": true,
+        "observed_failure_kind": "missing_expected_alert",
+        "has_exp_and_got": true
+      }
+    },
+    {
+      "slug": "m1-or-shadow-quantile-false-positive",
+      "title": "or-fallback p95 alert fires on a slow classic minority while combined fleet p95 is fast",
+      "mechanism": "M1_or_precedence_shadowing",
+      "bug_kind": "false_positive",
+      "scenario": "partial_rollout",
+      "eval_time": "2m",
+      "alertname": "APIHighLatencyP95",
+      "expected_firing": false,
+      "buggy_firing": true,
+      "input_series_count": 3,
+      "minimization_checks": 15,
+      "provenance": "synthetic migration pattern from Prometheus #17419 (`A or B`); no public rule text copied",
+      "files": [
+        "fixtures/m1-or-shadow-quantile-false-positive/rules.yml",
+        "fixtures/m1-or-shadow-quantile-false-positive/test.yml",
+        "fixtures/m1-or-shadow-quantile-false-positive/README.md"
+      ],
+      "verification": {
+        "slug": "m1-or-shadow-quantile-false-positive",
+        "returncode": 1,
+        "failed_as_expected": true,
+        "observed_failure_kind": "unexpected_firing_alert",
+        "has_exp_and_got": true
+      }
+    },
+    {
+      "slug": "m1-or-shadow-ratio-false-negative",
+      "title": "or-fallback fast-fraction SLI keeps the classic-only ratio of 1.0 and misses the slow native replica",
+      "mechanism": "M1_or_precedence_shadowing",
+      "bug_kind": "false_negative",
+      "scenario": "partial_rollout",
+      "eval_time": "2m",
+      "alertname": "APIFastFractionLow",
+      "expected_firing": true,
+      "buggy_firing": false,
+      "input_series_count": 3,
+      "minimization_checks": 15,
+      "provenance": "synthetic SLI pattern; `histogram_fraction` rewrite follows Prometheus #17419 comment mapping",
+      "files": [
+        "fixtures/m1-or-shadow-ratio-false-negative/rules.yml",
+        "fixtures/m1-or-shadow-ratio-false-negative/test.yml",
+        "fixtures/m1-or-shadow-ratio-false-negative/README.md"
+      ],
+      "verification": {
+        "slug": "m1-or-shadow-ratio-false-negative",
+        "returncode": 1,
+        "failed_as_expected": true,
+        "observed_failure_kind": "missing_expected_alert",
+        "has_exp_and_got": true
+      }
+    },
+    {
+      "slug": "m2-hybrid-ratio-all-fast-false-positive",
+      "title": "hybrid classic-bucket / native-count ratio fires on all-fast traffic during partial rollout",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "bug_kind": "false_positive",
+      "scenario": "partial_rollout",
+      "eval_time": "2m",
+      "alertname": "APIFastFractionLow",
+      "expected_firing": false,
+      "buggy_firing": true,
+      "input_series_count": 3,
+      "minimization_checks": 15,
+      "provenance": "synthetic SLI pattern using the classic-count -> histogram_count mapping from Prometheus #17419 discussion",
+      "files": [
+        "fixtures/m2-hybrid-ratio-all-fast-false-positive/rules.yml",
+        "fixtures/m2-hybrid-ratio-all-fast-false-positive/test.yml",
+        "fixtures/m2-hybrid-ratio-all-fast-false-positive/README.md"
+      ],
+      "verification": {
+        "slug": "m2-hybrid-ratio-all-fast-false-positive",
+        "returncode": 1,
+        "failed_as_expected": true,
+        "observed_failure_kind": "unexpected_firing_alert",
+        "has_exp_and_got": true
+      }
+    },
+    {
+      "slug": "m3-recording-le-contract-silent",
+      "title": "recording rule migrated to native under the same name leaves downstream le-selector alert with no data",
+      "mechanism": "M3_recording_rule_le_contract",
+      "bug_kind": "false_negative",
+      "scenario": "all_native",
+      "eval_time": "2m",
+      "alertname": "SLISlowBurnHigh",
+      "expected_firing": true,
+      "buggy_firing": false,
+      "input_series_count": 1,
+      "minimization_checks": 2,
+      "provenance": "recording-rule contract pattern adapted from kube-prometheus control-plane `cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase1h` and `apiserver_request:availability30d` (Apache-2.0, pinned commit 54a4658...); simplified 5m windows",
+      "files": [
+        "fixtures/m3-recording-le-contract-silent/rules.yml",
+        "fixtures/m3-recording-le-contract-silent/test.yml",
+        "fixtures/m3-recording-le-contract-silent/README.md"
+      ],
+      "verification": {
+        "slug": "m3-recording-le-contract-silent",
+        "returncode": 1,
+        "failed_as_expected": true,
+        "observed_failure_kind": "missing_expected_alert",
+        "has_exp_and_got": true
+      }
+    },
+    {
+      "slug": "m3-recording-le-contract-zero-fallback",
+      "title": "partially updated downstream rule with zero fallback turns missing le-labelled fast bucket into 100% slow",
+      "mechanism": "M3_recording_rule_le_contract",
+      "bug_kind": "false_positive",
+      "scenario": "all_native",
+      "eval_time": "2m",
+      "alertname": "SLISlowBurnHigh",
+      "expected_firing": false,
+      "buggy_firing": true,
+      "input_series_count": 1,
+      "minimization_checks": 2,
+      "provenance": "recording-rule contract pattern adapted from kube-prometheus control-plane apiserver SLI rules (Apache-2.0, pinned commit 54a4658...); the `or` zero fallback illustrates a partial downstream rewrite",
+      "files": [
+        "fixtures/m3-recording-le-contract-zero-fallback/rules.yml",
+        "fixtures/m3-recording-le-contract-zero-fallback/test.yml",
+        "fixtures/m3-recording-le-contract-zero-fallback/README.md"
+      ],
+      "verification": {
+        "slug": "m3-recording-le-contract-zero-fallback",
+        "returncode": 1,
+        "failed_as_expected": true,
+        "observed_failure_kind": "unexpected_firing_alert",
+        "has_exp_and_got": true
+      }
+    },
+    {
+      "slug": "m4-stale-tail-shadow",
+      "title": "stale classic series keep an or-fallback alert pinned to pre-migration fast samples for minutes",
+      "mechanism": "M4_stale_tail_shadowing",
+      "bug_kind": "false_negative",
+      "scenario": "stale_switch",
+      "eval_time": "3m",
+      "alertname": "APIHighLatencyP95",
+      "expected_firing": true,
+      "buggy_firing": false,
+      "input_series_count": 3,
+      "minimization_checks": 15,
+      "provenance": "synthetic stale-marker scenario; PromQL range-selector and stale-marker semantics verified against promtool v3.17.0",
+      "files": [
+        "fixtures/m4-stale-tail-shadow/rules.yml",
+        "fixtures/m4-stale-tail-shadow/test.yml",
+        "fixtures/m4-stale-tail-shadow/README.md"
+      ],
+      "verification": {
+        "slug": "m4-stale-tail-shadow",
+        "returncode": 1,
+        "failed_as_expected": true,
+        "observed_failure_kind": "missing_expected_alert",
+        "has_exp_and_got": true
+      }
+    },
+    {
+      "slug": "m5-topk-ignores-histograms",
+      "title": "naive suffix-drop rewrite of a topk-wrapped histogram expression returns no data, silently disabling the alert",
+      "mechanism": "M5_topk_ignores_histograms",
+      "bug_kind": "false_negative",
+      "scenario": "all_native",
+      "eval_time": "2m",
+      "alertname": "APIStartupLatencyHigh",
+      "expected_firing": true,
+      "buggy_firing": false,
+      "input_series_count": 1,
+      "minimization_checks": 2,
+      "provenance": "modeled on kube-prometheus `KubeletPodStartUpLatencyHigh` (Apache-2.0, pinned commit 54a4658...), which wraps kubelet_pod_worker_duration_seconds_bucket in topk by (cluster, instance, le, operation_type)",
+      "files": [
+        "fixtures/m5-topk-ignores-histograms/rules.yml",
+        "fixtures/m5-topk-ignores-histograms/test.yml",
+        "fixtures/m5-topk-ignores-histograms/README.md"
+      ],
+      "verification": {
+        "slug": "m5-topk-ignores-histograms",
+        "returncode": 1,
+        "failed_as_expected": true,
+        "observed_failure_kind": "missing_expected_alert",
+        "has_exp_and_got": true
+      }
+    }
+  ]
+}

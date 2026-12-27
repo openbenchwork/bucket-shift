@@ -1,0 +1,10 @@
+groups:
+- name: bucket-shift-m1-or-shadow-quantile-false-negative
+  rules:
+  - alert: APIHighLatencyP95
+    expr: ((histogram_quantile(0.95, sum by (le, job) (rate(http_request_duration_seconds_bucket{job="api"}[5m])))) or (histogram_quantile(0.95,
+      sum by (job) (rate(http_request_duration_seconds{job="api"}[5m]))))) > 1
+    labels:
+      severity: warning
+    annotations:
+      summary: p95 latency above 1s

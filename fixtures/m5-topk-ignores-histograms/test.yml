@@ -1,0 +1,18 @@
+rule_files:
+- rules.yml
+evaluation_interval: 1m
+tests:
+- interval: 1m
+  input_series:
+  - series: http_request_duration_seconds{job="api"}
+    values: '{{schema:0 sum:4 count:1 buckets:[1] offset:2}} {{schema:0 sum:8 count:2 buckets:[2] offset:2}} {{schema:0 sum:12
+      count:3 buckets:[3] offset:2}}'
+  alert_rule_test:
+  - eval_time: 2m
+    alertname: APIStartupLatencyHigh
+    exp_alerts:
+    - exp_labels:
+        job: api
+        severity: warning
+      exp_annotations:
+        summary: p99 latency above 1s

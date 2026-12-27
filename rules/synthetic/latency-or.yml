@@ -1,0 +1,30 @@
+# Fallback migration pattern: classic branch `or` native branch.
+# The raw-value fallback (A or B) shadows the native branch whenever the classic
+# branch returns a sample with the same label set -- see reports/findings.md M1.
+groups:
+  - name: bucket-shift-latency-or
+    rules:
+      - record: job:http_request_duration_seconds:p95
+        expr: |
+          histogram_quantile(0.95, sum by (le, job) (
+            rate(http_request_duration_seconds_bucket{job="api"}[5m])
+          ))
+          or
+          histogram_quantile(0.95, sum by (job) (
+            rate(http_request_duration_seconds{job="api"}[5m])
+          ))
+      - alert: APIHighLatencyP95
+        expr: |
+          (
+            histogram_quantile(0.95, sum by (le, job) (
+              rate(http_request_duration_seconds_bucket{job="api"}[5m])
+            ))
+            or
+            histogram_quantile(0.95, sum by (job) (
+              rate(http_request_duration_seconds{job="api"}[5m])
+            ))
+          ) > 1
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 request latency above 1s"

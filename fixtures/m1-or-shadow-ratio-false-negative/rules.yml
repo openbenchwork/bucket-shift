@@ -1,0 +1,10 @@
+groups:
+- name: bucket-shift-m1-or-shadow-ratio-false-negative
+  rules:
+  - alert: APIFastFractionLow
+    expr: (((sum by (job) (rate(http_request_duration_seconds_bucket{job="api", le="0.5"}[5m]))) / (sum by (job) (rate(http_request_duration_seconds_count{job="api"}[5m]))))
+      or (histogram_fraction(0, 0.5, sum by (job) (rate(http_request_duration_seconds{job="api"}[5m]))))) < 0.99
+    labels:
+      severity: warning
+    annotations:
+      summary: fast request fraction below 0.99

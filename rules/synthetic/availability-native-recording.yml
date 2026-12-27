@@ -1,0 +1,26 @@
+# Native recording-rule variant of availability-classic.yml: same recording-rule
+# name, but the output is a native histogram. Downstream le-selectors then match
+# nothing. Adapted from kube-prometheus (Apache-2.0, pinned commit 54a4658...).
+groups:
+  - name: bucket-shift-availability-native-recording
+    rules:
+      # Same recording-rule name as above, but now emitting a native histogram.
+      - record: job_le:sli_request_duration_seconds_bucket:increase5m
+        expr: |
+          sum by (job) (increase(sli_request_duration_seconds{job="sli"}[5m]))
+      # Downstream rule unchanged: selects le="+Inf" from a native histogram and
+      # yields no data (M3 silent). The partial-rewrite variant with a zero
+      # fallback is in fixtures/m3-recording-le-contract-zero-fallback/.
+      - alert: SLISlowBurnHighUnchangedDownstream
+        expr: |
+          (
+            1 - (
+              sum by (job) (job_le:sli_request_duration_seconds_bucket:increase5m{le="1"})
+              /
+              sum by (job) (job_le:sli_request_duration_seconds_bucket:increase5m{le="+Inf"})
+            )
+          ) > 0.1
+        labels:
+          severity: critical
+        annotations:
+          summary: "slow request share above 0.1"

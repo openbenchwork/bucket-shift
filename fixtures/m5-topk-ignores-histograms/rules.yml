@@ -1,0 +1,10 @@
+groups:
+- name: bucket-shift-m5-topk-ignores-histograms
+  rules:
+  - alert: APIStartupLatencyHigh
+    expr: histogram_quantile(0.99, sum by (job) (topk by (job, operation_type) (1, rate(http_request_duration_seconds{job="api"}[5m]))))
+      > 1
+    labels:
+      severity: warning
+    annotations:
+      summary: p99 latency above 1s

@@ -1,0 +1,1713 @@
+{
+  "meta": {
+    "cases": 8,
+    "combos": 58,
+    "promtool_runs": 26,
+    "expectation_failures": [],
+    "mechanisms": [
+      "M1_or_precedence_shadowing",
+      "M2_cross_type_denominator_mismatch",
+      "M3_recording_rule_le_contract",
+      "M4_stale_tail_shadowing",
+      "M5_topk_ignores_histograms"
+    ]
+  },
+  "rows": [
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "all_classic",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.6666666666666643
+        }
+      ],
+      "observed_values": [
+        2.6666666666666643
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "all_classic",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.6666666666666643
+        }
+      ],
+      "observed_values": [
+        2.6666666666666643
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "all_native",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.5198420997897455
+        }
+      ],
+      "observed_values": [
+        2.5198420997897455
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "all_native",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.5198420997897455
+        }
+      ],
+      "observed_values": [
+        2.5198420997897455
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.6666666666666643
+        }
+      ],
+      "observed_values": [
+        2.6666666666666643
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.5198420997897455
+        }
+      ],
+      "observed_values": [
+        2.5198420997897455
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.6666666666666643
+        }
+      ],
+      "observed_values": [
+        2.6666666666666643
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "partial_dual_export",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.6666666666666643
+        }
+      ],
+      "observed_values": [
+        2.6666666666666643
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "partial_dual_export",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.6666666666666643
+        }
+      ],
+      "observed_values": [
+        2.6666666666666643
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24375
+        }
+      ],
+      "observed_values": [
+        0.24375
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "decision_mismatch",
+      "bug_kind": "false_negative",
+      "expectation": "bug",
+      "expectation_met": true,
+      "note": "classic result exists and shadows native result for the same job label"
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24375
+        }
+      ],
+      "observed_values": [
+        0.24375
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "decision_mismatch",
+      "bug_kind": "false_negative",
+      "expectation": "info",
+      "expectation_met": null,
+      "note": "unmigrated classic rule is also blind to native-only replicas"
+    },
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback keeps fast classic result and hides slow native cohort",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 3.1748021039363987
+        }
+      ],
+      "observed_values": [
+        3.1748021039363987
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": "native cohort happens to be slow, so decision matches in this population"
+    },
+    {
+      "case": "m1_or_shadow_false_positive",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback reports slow classic minority although combined fleet p95 is fast",
+      "scenario": "all_classic",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 0.25,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24891304347826088
+        }
+      ],
+      "observed_values": [
+        0.24891304347826088
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_positive",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback reports slow classic minority although combined fleet p95 is fast",
+      "scenario": "all_classic",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 0.25,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24891304347826088
+        }
+      ],
+      "observed_values": [
+        0.24891304347826088
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_positive",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback reports slow classic minority although combined fleet p95 is fast",
+      "scenario": "all_native",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 0.25,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24849769033694774
+        }
+      ],
+      "observed_values": [
+        0.24849769033694774
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_positive",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback reports slow classic minority although combined fleet p95 is fast",
+      "scenario": "all_native",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 0.25,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24849769033694774
+        }
+      ],
+      "observed_values": [
+        0.24849769033694774
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_positive",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback reports slow classic minority although combined fleet p95 is fast",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 0.25,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24891304347826088
+        }
+      ],
+      "observed_values": [
+        0.24891304347826088
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_positive",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback reports slow classic minority although combined fleet p95 is fast",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 0.25,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24891304347826088
+        }
+      ],
+      "observed_values": [
+        0.24891304347826088
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_false_positive",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback reports slow classic minority although combined fleet p95 is fast",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 0.25,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.0999999999999943
+        }
+      ],
+      "observed_values": [
+        2.0999999999999943
+      ],
+      "observed_decision": "fire",
+      "verdict": "decision_mismatch",
+      "bug_kind": "false_positive",
+      "expectation": "bug",
+      "expectation_met": true,
+      "note": "classic cohort alone has >5% slow requests; native cohort is ignored"
+    },
+    {
+      "case": "m1_or_shadow_false_positive",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback reports slow classic minority although combined fleet p95 is fast",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 0.25,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 2.0999999999999943
+        }
+      ],
+      "observed_values": [
+        2.0999999999999943
+      ],
+      "observed_decision": "fire",
+      "verdict": "decision_mismatch",
+      "bug_kind": "false_positive",
+      "expectation": "info",
+      "expectation_met": null,
+      "note": "unmigrated classic rule is also blind to native-only replicas"
+    },
+    {
+      "case": "m1_or_shadow_false_positive",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "p95 alert: or-fallback reports slow classic minority although combined fleet p95 is fast",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 0.25,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24148408223121143
+        }
+      ],
+      "observed_values": [
+        0.24148408223121143
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "all_classic",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.5
+        }
+      ],
+      "observed_values": [
+        0.5
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "all_classic",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.5
+        }
+      ],
+      "observed_values": [
+        0.5
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "all_native",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.5
+        }
+      ],
+      "observed_values": [
+        0.5
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "all_native",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.5
+        }
+      ],
+      "observed_values": [
+        0.5
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.5
+        }
+      ],
+      "observed_values": [
+        0.5
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.5
+        }
+      ],
+      "observed_values": [
+        0.5
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.5
+        }
+      ],
+      "observed_values": [
+        0.5
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "partial_dual_export",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.5
+        }
+      ],
+      "observed_values": [
+        0.5
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "decision_mismatch",
+      "bug_kind": "false_negative",
+      "expectation": "bug",
+      "expectation_met": true,
+      "note": "classic ratio 1.0 shadows native ratio 0.0"
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "decision_mismatch",
+      "bug_kind": "false_negative",
+      "expectation": "info",
+      "expectation_met": null,
+      "note": ""
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "title": "fast-fraction SLI: or-fallback keeps classic-only ratio and hides slow native cohort",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 0.5,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.0
+        }
+      ],
+      "observed_values": [
+        0.0
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "all_classic",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "all_classic",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "all_native",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "all_native",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "dual_export",
+      "rule_set": "",
+      "variant": "hybrid_ratio",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "hybrid_ratio",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.3333333333333333
+        }
+      ],
+      "observed_values": [
+        0.3333333333333333
+      ],
+      "observed_decision": "fire",
+      "verdict": "decision_mismatch",
+      "bug_kind": "false_positive",
+      "expectation": "bug",
+      "expectation_met": true,
+      "note": "numerator sees classic replicas (100 req/min), denominator sees native replicas (300 req/min) -> 0.333"
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": "all traffic is fast, so classic-only ratio is still 1.0"
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "title": "fast-fraction SLI: classic bucket numerator divided by native histogram_count covers different replicas and fires on all-fast traffic",
+      "scenario": "partial_rollout",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "10m",
+      "alert": "fraction(latency <= 0.5s) < 0.99",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m3_recording_contract_silent_slow",
+      "mechanism": "M3_recording_rule_le_contract",
+      "title": "recording rule migrated to native under the same name: downstream le-selector sees no data and the slow-request alert goes silent",
+      "scenario": "all_classic",
+      "rule_set": "classic_upstream",
+      "variant": "slow_share_unchanged",
+      "eval_time": "10m",
+      "alert": "slow_share (1 - fast_bucket/total_bucket) > 0.1",
+      "truth_value": 1.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "sli"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": "classic upstream recording rule + classic downstream"
+    },
+    {
+      "case": "m3_recording_contract_silent_slow",
+      "mechanism": "M3_recording_rule_le_contract",
+      "title": "recording rule migrated to native under the same name: downstream le-selector sees no data and the slow-request alert goes silent",
+      "scenario": "all_native",
+      "rule_set": "native_upstream",
+      "variant": "slow_share_unchanged",
+      "eval_time": "10m",
+      "alert": "slow_share (1 - fast_bucket/total_bucket) > 0.1",
+      "truth_value": 1.0,
+      "truth_decision": "fire",
+      "samples": [],
+      "observed_values": [],
+      "observed_decision": "no_data",
+      "verdict": "silent_no_data",
+      "bug_kind": "false_negative",
+      "expectation": "bug",
+      "expectation_met": true,
+      "note": "native upstream recording rule emits no le-labelled series"
+    },
+    {
+      "case": "m3_recording_contract_silent_slow",
+      "mechanism": "M3_recording_rule_le_contract",
+      "title": "recording rule migrated to native under the same name: downstream le-selector sees no data and the slow-request alert goes silent",
+      "scenario": "all_native",
+      "rule_set": "native_upstream",
+      "variant": "slow_share_partial",
+      "eval_time": "10m",
+      "alert": "slow_share (1 - fast_bucket/total_bucket) > 0.1",
+      "truth_value": 1.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "sli"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "info",
+      "expectation_met": null,
+      "note": "partial downstream rewrite happens to report 1.0 here"
+    },
+    {
+      "case": "m3_recording_contract_zero_fallback_fast",
+      "mechanism": "M3_recording_rule_le_contract",
+      "title": "recording rule migrated to native: missing le-labelled fast bucket falls back to 0, making all-fast traffic look 100% slow",
+      "scenario": "all_classic",
+      "rule_set": "classic_upstream",
+      "variant": "slow_share_unchanged",
+      "eval_time": "10m",
+      "alert": "slow_share (1 - fast_bucket/total_bucket) > 0.1",
+      "truth_value": 0.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "sli"
+          },
+          "value": 0.0
+        }
+      ],
+      "observed_values": [
+        0.0
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": "classic upstream recording rule + classic downstream"
+    },
+    {
+      "case": "m3_recording_contract_zero_fallback_fast",
+      "mechanism": "M3_recording_rule_le_contract",
+      "title": "recording rule migrated to native: missing le-labelled fast bucket falls back to 0, making all-fast traffic look 100% slow",
+      "scenario": "all_native",
+      "rule_set": "native_upstream",
+      "variant": "slow_share_unchanged",
+      "eval_time": "10m",
+      "alert": "slow_share (1 - fast_bucket/total_bucket) > 0.1",
+      "truth_value": 0.0,
+      "truth_decision": "no_fire",
+      "samples": [],
+      "observed_values": [],
+      "observed_decision": "no_data",
+      "verdict": "no_data",
+      "bug_kind": "",
+      "expectation": "info",
+      "expectation_met": null,
+      "note": "native upstream yields no data"
+    },
+    {
+      "case": "m3_recording_contract_zero_fallback_fast",
+      "mechanism": "M3_recording_rule_le_contract",
+      "title": "recording rule migrated to native: missing le-labelled fast bucket falls back to 0, making all-fast traffic look 100% slow",
+      "scenario": "all_native",
+      "rule_set": "native_upstream",
+      "variant": "slow_share_partial",
+      "eval_time": "10m",
+      "alert": "slow_share (1 - fast_bucket/total_bucket) > 0.1",
+      "truth_value": 0.0,
+      "truth_decision": "no_fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "sli"
+          },
+          "value": 1.0
+        }
+      ],
+      "observed_values": [
+        1.0
+      ],
+      "observed_decision": "fire",
+      "verdict": "decision_mismatch",
+      "bug_kind": "false_positive",
+      "expectation": "bug",
+      "expectation_met": true,
+      "note": "zero fallback turns missing fast bucket into 100% slow share"
+    },
+    {
+      "case": "m4_stale_tail_shadow",
+      "mechanism": "M4_stale_tail_shadowing",
+      "title": "all replicas migrate at t=4m (old classic series go stale): or-fallback keeps reporting pre-migration fast samples until the range window drains",
+      "scenario": "stale_switch",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "6m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24375
+        }
+      ],
+      "observed_values": [
+        0.24375
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "decision_mismatch",
+      "bug_kind": "false_negative",
+      "expectation": "bug",
+      "expectation_met": true,
+      "note": "classic series is stale at t=4m, but rate()[5m] at t=6m still uses t=2m,3m samples"
+    },
+    {
+      "case": "m4_stale_tail_shadow",
+      "mechanism": "M4_stale_tail_shadowing",
+      "title": "all replicas migrate at t=4m (old classic series go stale): or-fallback keeps reporting pre-migration fast samples until the range window drains",
+      "scenario": "stale_switch",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "6m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 3.863745315699382
+        }
+      ],
+      "observed_values": [
+        3.863745315699382
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m4_stale_tail_shadow",
+      "mechanism": "M4_stale_tail_shadowing",
+      "title": "all replicas migrate at t=4m (old classic series go stale): or-fallback keeps reporting pre-migration fast samples until the range window drains",
+      "scenario": "stale_switch",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "6m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 0.24375
+        }
+      ],
+      "observed_values": [
+        0.24375
+      ],
+      "observed_decision": "no_fire",
+      "verdict": "decision_mismatch",
+      "bug_kind": "false_negative",
+      "expectation": "info",
+      "expectation_met": null,
+      "note": "stale series still yields a rate value from old samples"
+    },
+    {
+      "case": "m4_stale_tail_shadow",
+      "mechanism": "M4_stale_tail_shadowing",
+      "title": "all replicas migrate at t=4m (old classic series go stale): or-fallback keeps reporting pre-migration fast samples until the range window drains",
+      "scenario": "stale_switch",
+      "rule_set": "",
+      "variant": "or_fallback",
+      "eval_time": "9m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 3.863745315699382
+        }
+      ],
+      "observed_values": [
+        3.863745315699382
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": "after old classic samples leave the 5m window the fallback reaches native data"
+    },
+    {
+      "case": "m4_stale_tail_shadow",
+      "mechanism": "M4_stale_tail_shadowing",
+      "title": "all replicas migrate at t=4m (old classic series go stale): or-fallback keeps reporting pre-migration fast samples until the range window drains",
+      "scenario": "stale_switch",
+      "rule_set": "",
+      "variant": "classic",
+      "eval_time": "9m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [],
+      "observed_values": [],
+      "observed_decision": "no_data",
+      "verdict": "silent_no_data",
+      "bug_kind": "false_negative",
+      "expectation": "info",
+      "expectation_met": null,
+      "note": ""
+    },
+    {
+      "case": "m4_stale_tail_shadow",
+      "mechanism": "M4_stale_tail_shadowing",
+      "title": "all replicas migrate at t=4m (old classic series go stale): or-fallback keeps reporting pre-migration fast samples until the range window drains",
+      "scenario": "stale_switch",
+      "rule_set": "",
+      "variant": "native_only",
+      "eval_time": "9m",
+      "alert": "histogram_quantile(0.95, ...) > 1 (seconds)",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "job": "api"
+          },
+          "value": 3.863745315699382
+        }
+      ],
+      "observed_values": [
+        3.863745315699382
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m5_topk_histogram_drop",
+      "mechanism": "M5_topk_ignores_histograms",
+      "title": "naive suffix-drop rewrite of kubelet-style topk(bucket rate) keeps topk around the native histogram; topk silently ignores histogram samples and the alert yields no data",
+      "scenario": "all_classic",
+      "rule_set": "",
+      "variant": "classic_topk",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.99, topk(..., rate(...))) > 1 (seconds), per instance",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "cluster": "c1",
+            "instance": "r0"
+          },
+          "value": 3.9799999999999995
+        },
+        {
+          "labels": {
+            "cluster": "c1",
+            "instance": "r1"
+          },
+          "value": 3.9799999999999995
+        },
+        {
+          "labels": {
+            "cluster": "c1",
+            "instance": "r2"
+          },
+          "value": 3.9799999999999995
+        },
+        {
+          "labels": {
+            "cluster": "c1",
+            "instance": "r3"
+          },
+          "value": 3.9799999999999995
+        }
+      ],
+      "observed_values": [
+        3.9799999999999995,
+        3.9799999999999995,
+        3.9799999999999995,
+        3.9799999999999995
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": ""
+    },
+    {
+      "case": "m5_topk_histogram_drop",
+      "mechanism": "M5_topk_ignores_histograms",
+      "title": "naive suffix-drop rewrite of kubelet-style topk(bucket rate) keeps topk around the native histogram; topk silently ignores histogram samples and the alert yields no data",
+      "scenario": "all_native",
+      "rule_set": "",
+      "variant": "native_topk",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.99, topk(..., rate(...))) > 1 (seconds), per instance",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [],
+      "observed_values": [],
+      "observed_decision": "no_data",
+      "verdict": "silent_no_data",
+      "bug_kind": "false_negative",
+      "expectation": "bug",
+      "expectation_met": true,
+      "note": "topk/bottomk ignore native histogram samples in Prometheus 3.17.0"
+    },
+    {
+      "case": "m5_topk_histogram_drop",
+      "mechanism": "M5_topk_ignores_histograms",
+      "title": "naive suffix-drop rewrite of kubelet-style topk(bucket rate) keeps topk around the native histogram; topk silently ignores histogram samples and the alert yields no data",
+      "scenario": "all_native",
+      "rule_set": "",
+      "variant": "native_without_topk",
+      "eval_time": "10m",
+      "alert": "histogram_quantile(0.99, topk(..., rate(...))) > 1 (seconds), per instance",
+      "truth_value": 4.0,
+      "truth_decision": "fire",
+      "samples": [
+        {
+          "labels": {
+            "cluster": "c1",
+            "instance": "r0"
+          },
+          "value": 3.972369981748143
+        },
+        {
+          "labels": {
+            "cluster": "c1",
+            "instance": "r1"
+          },
+          "value": 3.972369981748143
+        },
+        {
+          "labels": {
+            "cluster": "c1",
+            "instance": "r2"
+          },
+          "value": 3.972369981748143
+        },
+        {
+          "labels": {
+            "cluster": "c1",
+            "instance": "r3"
+          },
+          "value": 3.972369981748143
+        }
+      ],
+      "observed_values": [
+        3.972369981748143,
+        3.972369981748143,
+        3.972369981748143,
+        3.972369981748143
+      ],
+      "observed_decision": "fire",
+      "verdict": "match",
+      "bug_kind": "",
+      "expectation": "match",
+      "expectation_met": true,
+      "note": "dropping the redundant topk wrapper yields the expected firing samples"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+case,mechanism,scenario,rule_set,variant,eval_time,truth_value,truth_decision,observed_values,observed_decision,verdict,bug_kind,expectation,expectation_met,note
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,all_classic,,classic,10m,4.0,fire,2.6666666666666643,fire,match,,match,True,
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,all_classic,,or_fallback,10m,4.0,fire,2.6666666666666643,fire,match,,match,True,
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,all_native,,native_only,10m,4.0,fire,2.5198420997897455,fire,match,,match,True,
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,all_native,,or_fallback,10m,4.0,fire,2.5198420997897455,fire,match,,match,True,
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,dual_export,,classic,10m,4.0,fire,2.6666666666666643,fire,match,,match,True,
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,dual_export,,native_only,10m,4.0,fire,2.5198420997897455,fire,match,,match,True,
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,dual_export,,or_fallback,10m,4.0,fire,2.6666666666666643,fire,match,,match,True,
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,partial_dual_export,,classic,10m,4.0,fire,2.6666666666666643,fire,match,,match,True,
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,partial_dual_export,,or_fallback,10m,4.0,fire,2.6666666666666643,fire,match,,match,True,
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,partial_rollout,,or_fallback,10m,4.0,fire,0.24375,no_fire,decision_mismatch,false_negative,bug,True,classic result exists and shadows native result for the same job label
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,partial_rollout,,classic,10m,4.0,fire,0.24375,no_fire,decision_mismatch,false_negative,info,,unmigrated classic rule is also blind to native-only replicas
+m1_or_shadow_false_negative,M1_or_precedence_shadowing,partial_rollout,,native_only,10m,4.0,fire,3.1748021039363987,fire,match,,match,True,"native cohort happens to be slow, so decision matches in this population"
+m1_or_shadow_false_positive,M1_or_precedence_shadowing,all_classic,,classic,10m,0.25,no_fire,0.24891304347826088,no_fire,match,,match,True,
+m1_or_shadow_false_positive,M1_or_precedence_shadowing,all_classic,,or_fallback,10m,0.25,no_fire,0.24891304347826088,no_fire,match,,match,True,
+m1_or_shadow_false_positive,M1_or_precedence_shadowing,all_native,,native_only,10m,0.25,no_fire,0.24849769033694774,no_fire,match,,match,True,
+m1_or_shadow_false_positive,M1_or_precedence_shadowing,all_native,,or_fallback,10m,0.25,no_fire,0.24849769033694774,no_fire,match,,match,True,
+m1_or_shadow_false_positive,M1_or_precedence_shadowing,dual_export,,classic,10m,0.25,no_fire,0.24891304347826088,no_fire,match,,match,True,
+m1_or_shadow_false_positive,M1_or_precedence_shadowing,dual_export,,or_fallback,10m,0.25,no_fire,0.24891304347826088,no_fire,match,,match,True,
+m1_or_shadow_false_positive,M1_or_precedence_shadowing,partial_rollout,,or_fallback,10m,0.25,no_fire,2.0999999999999943,fire,decision_mismatch,false_positive,bug,True,classic cohort alone has >5% slow requests; native cohort is ignored
+m1_or_shadow_false_positive,M1_or_precedence_shadowing,partial_rollout,,classic,10m,0.25,no_fire,2.0999999999999943,fire,decision_mismatch,false_positive,info,,unmigrated classic rule is also blind to native-only replicas
+m1_or_shadow_false_positive,M1_or_precedence_shadowing,partial_rollout,,native_only,10m,0.25,no_fire,0.24148408223121143,no_fire,match,,match,True,
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,all_classic,,classic,10m,0.5,fire,0.5,fire,match,,match,True,
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,all_classic,,or_fallback,10m,0.5,fire,0.5,fire,match,,match,True,
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,all_native,,native_only,10m,0.5,fire,0.5,fire,match,,match,True,
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,all_native,,or_fallback,10m,0.5,fire,0.5,fire,match,,match,True,
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,dual_export,,classic,10m,0.5,fire,0.5,fire,match,,match,True,
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,dual_export,,native_only,10m,0.5,fire,0.5,fire,match,,match,True,
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,dual_export,,or_fallback,10m,0.5,fire,0.5,fire,match,,match,True,
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,partial_dual_export,,or_fallback,10m,0.5,fire,0.5,fire,match,,match,True,
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,partial_rollout,,or_fallback,10m,0.5,fire,1.0,no_fire,decision_mismatch,false_negative,bug,True,classic ratio 1.0 shadows native ratio 0.0
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,partial_rollout,,classic,10m,0.5,fire,1.0,no_fire,decision_mismatch,false_negative,info,,
+m1_or_shadow_ratio_false_negative,M1_or_precedence_shadowing,partial_rollout,,native_only,10m,0.5,fire,0.0,fire,match,,match,True,
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,all_classic,,classic,10m,1.0,no_fire,1.0,no_fire,match,,match,True,
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,all_classic,,or_fallback,10m,1.0,no_fire,1.0,no_fire,match,,match,True,
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,all_native,,native_only,10m,1.0,no_fire,1.0,no_fire,match,,match,True,
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,all_native,,or_fallback,10m,1.0,no_fire,1.0,no_fire,match,,match,True,
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,dual_export,,classic,10m,1.0,no_fire,1.0,no_fire,match,,match,True,
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,dual_export,,native_only,10m,1.0,no_fire,1.0,no_fire,match,,match,True,
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,dual_export,,or_fallback,10m,1.0,no_fire,1.0,no_fire,match,,match,True,
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,dual_export,,hybrid_ratio,10m,1.0,no_fire,1.0,no_fire,match,,match,True,
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,partial_rollout,,hybrid_ratio,10m,1.0,no_fire,0.3333333333333333,fire,decision_mismatch,false_positive,bug,True,"numerator sees classic replicas (100 req/min), denominator sees native replicas (300 req/min) -> 0.333"
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,partial_rollout,,classic,10m,1.0,no_fire,1.0,no_fire,match,,match,True,"all traffic is fast, so classic-only ratio is still 1.0"
+m2_hybrid_ratio_all_fast_false_positive,M2_cross_type_denominator_mismatch,partial_rollout,,native_only,10m,1.0,no_fire,1.0,no_fire,match,,match,True,
+m3_recording_contract_silent_slow,M3_recording_rule_le_contract,all_classic,classic_upstream,slow_share_unchanged,10m,1.0,fire,1.0,fire,match,,match,True,classic upstream recording rule + classic downstream
+m3_recording_contract_silent_slow,M3_recording_rule_le_contract,all_native,native_upstream,slow_share_unchanged,10m,1.0,fire,,no_data,silent_no_data,false_negative,bug,True,native upstream recording rule emits no le-labelled series
+m3_recording_contract_silent_slow,M3_recording_rule_le_contract,all_native,native_upstream,slow_share_partial,10m,1.0,fire,1.0,fire,match,,info,,partial downstream rewrite happens to report 1.0 here
+m3_recording_contract_zero_fallback_fast,M3_recording_rule_le_contract,all_classic,classic_upstream,slow_share_unchanged,10m,0.0,no_fire,0.0,no_fire,match,,match,True,classic upstream recording rule + classic downstream
+m3_recording_contract_zero_fallback_fast,M3_recording_rule_le_contract,all_native,native_upstream,slow_share_unchanged,10m,0.0,no_fire,,no_data,no_data,,info,,native upstream yields no data
+m3_recording_contract_zero_fallback_fast,M3_recording_rule_le_contract,all_native,native_upstream,slow_share_partial,10m,0.0,no_fire,1.0,fire,decision_mismatch,false_positive,bug,True,zero fallback turns missing fast bucket into 100% slow share
+m4_stale_tail_shadow,M4_stale_tail_shadowing,stale_switch,,or_fallback,6m,4.0,fire,0.24375,no_fire,decision_mismatch,false_negative,bug,True,"classic series is stale at t=4m, but rate()[5m] at t=6m still uses t=2m,3m samples"
+m4_stale_tail_shadow,M4_stale_tail_shadowing,stale_switch,,native_only,6m,4.0,fire,3.863745315699382,fire,match,,match,True,
+m4_stale_tail_shadow,M4_stale_tail_shadowing,stale_switch,,classic,6m,4.0,fire,0.24375,no_fire,decision_mismatch,false_negative,info,,stale series still yields a rate value from old samples
+m4_stale_tail_shadow,M4_stale_tail_shadowing,stale_switch,,or_fallback,9m,4.0,fire,3.863745315699382,fire,match,,match,True,after old classic samples leave the 5m window the fallback reaches native data
+m4_stale_tail_shadow,M4_stale_tail_shadowing,stale_switch,,classic,9m,4.0,fire,,no_data,silent_no_data,false_negative,info,,
+m4_stale_tail_shadow,M4_stale_tail_shadowing,stale_switch,,native_only,9m,4.0,fire,3.863745315699382,fire,match,,match,True,
+m5_topk_histogram_drop,M5_topk_ignores_histograms,all_classic,,classic_topk,10m,4.0,fire,3.9799999999999995|3.9799999999999995|3.9799999999999995|3.9799999999999995,fire,match,,match,True,
+m5_topk_histogram_drop,M5_topk_ignores_histograms,all_native,,native_topk,10m,4.0,fire,,no_data,silent_no_data,false_negative,bug,True,topk/bottomk ignore native histogram samples in Prometheus 3.17.0
+m5_topk_histogram_drop,M5_topk_ignores_histograms,all_native,,native_without_topk,10m,4.0,fire,3.972369981748143|3.972369981748143|3.972369981748143|3.972369981748143,fire,match,,match,True,dropping the redundant topk wrapper yields the expected firing samples

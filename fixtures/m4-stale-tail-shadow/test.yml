@@ -1,0 +1,21 @@
+rule_files:
+- rules.yml
+evaluation_interval: 1m
+tests:
+- interval: 1m
+  input_series:
+  - series: http_request_duration_seconds_bucket{job="api",le="0.125"}
+    values: 0 0 stale
+  - series: http_request_duration_seconds_bucket{job="api",le="+Inf"}
+    values: 1 2 stale
+  - series: http_request_duration_seconds{job="api"}
+    values: _ _ {{schema:0 sum:4 count:1 buckets:[1] offset:2}} {{schema:0 sum:8 count:2 buckets:[2] offset:2}}
+  alert_rule_test:
+  - eval_time: 3m
+    alertname: APIHighLatencyP95
+    exp_alerts:
+    - exp_labels:
+        job: api
+        severity: warning
+      exp_annotations:
+        summary: p95 latency above 1s

@@ -1,0 +1,162 @@
+{
+  "snapshot_date": "2026-12-27",
+  "bucket_shift_version": "0.1.0",
+  "python_version": "3.13",
+  "promtool_pinned": "3.17.0",
+  "promtool_version_line": "promtool, version 3.17.0 (branch: HEAD, revision: 09044a3c117f4690a75518ae0ef591a9c7181939)",
+  "prometheus_tarball_sha256": "9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427",
+  "corpus": {
+    "total_rules_scanned": 166,
+    "histogram_dependent_rules": 40,
+    "unique_histogram_expressions": 39,
+    "auto_rewritable_unique_expressions": 20,
+    "manual_migration_unique_expressions": 19,
+    "shape_counts": {
+      "bucket_ratio_or_selector": 15,
+      "bucket_recording": 2,
+      "or_fallback_candidate": 8,
+      "quantile": 22
+    },
+    "sources": [
+      "helm-etcd",
+      "helm-kubelet",
+      "kube-prometheus-controlplane"
+    ],
+    "histogram_function_counts": {
+      "histogram_quantile": 22
+    }
+  },
+  "synthetic": {
+    "cases": 8,
+    "combos": 58,
+    "promtool_runs": 26,
+    "expectation_failures": [],
+    "mechanisms": [
+      "M1_or_precedence_shadowing",
+      "M2_cross_type_denominator_mismatch",
+      "M3_recording_rule_le_contract",
+      "M4_stale_tail_shadowing",
+      "M5_topk_ignores_histograms"
+    ]
+  },
+  "controls": {
+    "total": 100,
+    "passed": 100,
+    "false_alarms": 0,
+    "promtool_runs": 50
+  },
+  "corpus_execution": {
+    "auto_rewritable_rules_run": 20,
+    "scenarios": [
+      "all_classic",
+      "all_native",
+      "partial_rollout",
+      "dual_export",
+      "partial_dual_export"
+    ],
+    "variants": [
+      "classic",
+      "native",
+      "or_fallback"
+    ],
+    "promtool_runs": 100,
+    "rows": 300
+  },
+  "fixtures": {
+    "count": 8,
+    "all_fail_as_expected": true,
+    "all_show_exp_and_got": true,
+    "minimization_checks_total": 81
+  },
+  "expected_bugs": [
+    {
+      "case": "m1_or_shadow_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "rule_set": "",
+      "eval_time": "10m",
+      "truth_decision": "fire",
+      "observed_decision": "no_fire",
+      "bug_kind": "false_negative"
+    },
+    {
+      "case": "m1_or_shadow_false_positive",
+      "mechanism": "M1_or_precedence_shadowing",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "rule_set": "",
+      "eval_time": "10m",
+      "truth_decision": "no_fire",
+      "observed_decision": "fire",
+      "bug_kind": "false_positive"
+    },
+    {
+      "case": "m1_or_shadow_ratio_false_negative",
+      "mechanism": "M1_or_precedence_shadowing",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "rule_set": "",
+      "eval_time": "10m",
+      "truth_decision": "fire",
+      "observed_decision": "no_fire",
+      "bug_kind": "false_negative"
+    },
+    {
+      "case": "m2_hybrid_ratio_all_fast_false_positive",
+      "mechanism": "M2_cross_type_denominator_mismatch",
+      "scenario": "partial_rollout",
+      "variant": "hybrid_ratio",
+      "rule_set": "",
+      "eval_time": "10m",
+      "truth_decision": "no_fire",
+      "observed_decision": "fire",
+      "bug_kind": "false_positive"
+    },
+    {
+      "case": "m3_recording_contract_silent_slow",
+      "mechanism": "M3_recording_rule_le_contract",
+      "scenario": "all_native",
+      "variant": "slow_share_unchanged",
+      "rule_set": "native_upstream",
+      "eval_time": "10m",
+      "truth_decision": "fire",
+      "observed_decision": "no_data",
+      "bug_kind": "false_negative"
+    },
+    {
+      "case": "m3_recording_contract_zero_fallback_fast",
+      "mechanism": "M3_recording_rule_le_contract",
+      "scenario": "all_native",
+      "variant": "slow_share_partial",
+      "rule_set": "native_upstream",
+      "eval_time": "10m",
+      "truth_decision": "no_fire",
+      "observed_decision": "fire",
+      "bug_kind": "false_positive"
+    },
+    {
+      "case": "m4_stale_tail_shadow",
+      "mechanism": "M4_stale_tail_shadowing",
+      "scenario": "stale_switch",
+      "variant": "or_fallback",
+      "rule_set": "",
+      "eval_time": "6m",
+      "truth_decision": "fire",
+      "observed_decision": "no_fire",
+      "bug_kind": "false_negative"
+    },
+    {
+      "case": "m5_topk_histogram_drop",
+      "mechanism": "M5_topk_ignores_histograms",
+      "scenario": "all_native",
+      "variant": "native_topk",
+      "rule_set": "",
+      "eval_time": "10m",
+      "truth_decision": "fire",
+      "observed_decision": "no_data",
+      "bug_kind": "false_negative"
+    }
+  ],
+  "expectation_failures": []
+}

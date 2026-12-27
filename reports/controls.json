@@ -1,0 +1,1509 @@
+{
+  "meta": {
+    "total": 100,
+    "passed": 100,
+    "promtool_runs": 50
+  },
+  "rows": [
+    {
+      "control_id": "seed0:quantile:all_classic:classic",
+      "seed": 0,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4641791044776119
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed0:quantile:all_classic:or_fallback",
+      "seed": 0,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4641791044776119
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed0:ratio:all_classic:classic",
+      "seed": 0,
+      "rule": "ratio",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed0:quantile:all_native:native_only",
+      "seed": 0,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.45272799268008934
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed0:quantile:all_native:or_fallback",
+      "seed": 0,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.45272799268008934
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed0:ratio:all_native:native_only",
+      "seed": 0,
+      "rule": "ratio",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed0:quantile:dual_export:or_fallback",
+      "seed": 0,
+      "rule": "quantile",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4641791044776119
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed0:ratio:dual_export:or_fallback",
+      "seed": 0,
+      "rule": "ratio",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed0:quantile:partial_dual_export:or_fallback",
+      "seed": 0,
+      "rule": "quantile",
+      "scenario": "partial_dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4641791044776119
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed0:quantile:partial_rollout:or_fallback",
+      "seed": 0,
+      "rule": "quantile",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.46842105263157896
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed1:quantile:all_classic:classic",
+      "seed": 1,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.498795180722892
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed1:quantile:all_classic:or_fallback",
+      "seed": 1,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.498795180722892
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed1:ratio:all_classic:classic",
+      "seed": 1,
+      "rule": "ratio",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed1:quantile:all_native:native_only",
+      "seed": 1,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.334500894023597
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed1:quantile:all_native:or_fallback",
+      "seed": 1,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.334500894023597
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed1:ratio:all_native:native_only",
+      "seed": 1,
+      "rule": "ratio",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed1:quantile:dual_export:or_fallback",
+      "seed": 1,
+      "rule": "quantile",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.498795180722892
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed1:ratio:dual_export:or_fallback",
+      "seed": 1,
+      "rule": "ratio",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed1:quantile:partial_dual_export:or_fallback",
+      "seed": 1,
+      "rule": "quantile",
+      "scenario": "partial_dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.498795180722892
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed1:quantile:partial_rollout:or_fallback",
+      "seed": 1,
+      "rule": "quantile",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.575510204081633
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed2:quantile:all_classic:classic",
+      "seed": 2,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.461111111111111
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed2:quantile:all_classic:or_fallback",
+      "seed": 2,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.461111111111111
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed2:ratio:all_classic:classic",
+      "seed": 2,
+      "rule": "ratio",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed2:quantile:all_native:native_only",
+      "seed": 2,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4488932925326846
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed2:quantile:all_native:or_fallback",
+      "seed": 2,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4488932925326846
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed2:ratio:all_native:native_only",
+      "seed": 2,
+      "rule": "ratio",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed2:quantile:dual_export:or_fallback",
+      "seed": 2,
+      "rule": "quantile",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.461111111111111
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed2:ratio:dual_export:or_fallback",
+      "seed": 2,
+      "rule": "ratio",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed2:quantile:partial_dual_export:or_fallback",
+      "seed": 2,
+      "rule": "quantile",
+      "scenario": "partial_dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.461111111111111
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed2:quantile:partial_rollout:or_fallback",
+      "seed": 2,
+      "rule": "quantile",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.45483870967741924
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed3:quantile:all_classic:classic",
+      "seed": 3,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.414634146341463
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed3:quantile:all_classic:or_fallback",
+      "seed": 3,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.414634146341463
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed3:ratio:all_classic:classic",
+      "seed": 3,
+      "rule": "ratio",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed3:quantile:all_native:native_only",
+      "seed": 3,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.2283107831062585
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed3:quantile:all_native:or_fallback",
+      "seed": 3,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.2283107831062585
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed3:ratio:all_native:native_only",
+      "seed": 3,
+      "rule": "ratio",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed3:quantile:dual_export:or_fallback",
+      "seed": 3,
+      "rule": "quantile",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.414634146341463
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed3:ratio:dual_export:or_fallback",
+      "seed": 3,
+      "rule": "ratio",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed3:quantile:partial_dual_export:or_fallback",
+      "seed": 3,
+      "rule": "quantile",
+      "scenario": "partial_dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.414634146341463
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed3:quantile:partial_rollout:or_fallback",
+      "seed": 3,
+      "rule": "quantile",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.466666666666667
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed4:quantile:all_classic:classic",
+      "seed": 4,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4641791044776119
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed4:quantile:all_classic:or_fallback",
+      "seed": 4,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4641791044776119
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed4:ratio:all_classic:classic",
+      "seed": 4,
+      "rule": "ratio",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed4:quantile:all_native:native_only",
+      "seed": 4,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.45272799268008934
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed4:quantile:all_native:or_fallback",
+      "seed": 4,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.45272799268008934
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed4:ratio:all_native:native_only",
+      "seed": 4,
+      "rule": "ratio",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed4:quantile:dual_export:or_fallback",
+      "seed": 4,
+      "rule": "quantile",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4641791044776119
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed4:ratio:dual_export:or_fallback",
+      "seed": 4,
+      "rule": "ratio",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed4:quantile:partial_dual_export:or_fallback",
+      "seed": 4,
+      "rule": "quantile",
+      "scenario": "partial_dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4641791044776119
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed4:quantile:partial_rollout:or_fallback",
+      "seed": 4,
+      "rule": "quantile",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4647058823529412
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed5:quantile:all_classic:classic",
+      "seed": 5,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.45974025974026
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed5:quantile:all_classic:or_fallback",
+      "seed": 5,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.45974025974026
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed5:ratio:all_classic:classic",
+      "seed": 5,
+      "rule": "ratio",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed5:quantile:all_native:native_only",
+      "seed": 5,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.285030765347704
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed5:quantile:all_native:or_fallback",
+      "seed": 5,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.285030765347704
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed5:ratio:all_native:native_only",
+      "seed": 5,
+      "rule": "ratio",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed5:quantile:dual_export:or_fallback",
+      "seed": 5,
+      "rule": "quantile",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.45974025974026
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed5:ratio:dual_export:or_fallback",
+      "seed": 5,
+      "rule": "ratio",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed5:quantile:partial_dual_export:or_fallback",
+      "seed": 5,
+      "rule": "quantile",
+      "scenario": "partial_dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.45974025974026
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed5:quantile:partial_rollout:or_fallback",
+      "seed": 5,
+      "rule": "quantile",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.3882352941176475
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed6:quantile:all_classic:classic",
+      "seed": 6,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4670588235294117
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed6:quantile:all_classic:or_fallback",
+      "seed": 6,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4670588235294117
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed6:ratio:all_classic:classic",
+      "seed": 6,
+      "rule": "ratio",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed6:quantile:all_native:native_only",
+      "seed": 6,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4563571670693742
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed6:quantile:all_native:or_fallback",
+      "seed": 6,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4563571670693742
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed6:ratio:all_native:native_only",
+      "seed": 6,
+      "rule": "ratio",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed6:quantile:dual_export:or_fallback",
+      "seed": 6,
+      "rule": "quantile",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4670588235294117
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed6:ratio:dual_export:or_fallback",
+      "seed": 6,
+      "rule": "ratio",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed6:quantile:partial_dual_export:or_fallback",
+      "seed": 6,
+      "rule": "quantile",
+      "scenario": "partial_dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4670588235294117
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed6:quantile:partial_rollout:or_fallback",
+      "seed": 6,
+      "rule": "quantile",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.4695652173913043
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed7:quantile:all_classic:classic",
+      "seed": 7,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.384615384615384
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed7:quantile:all_classic:or_fallback",
+      "seed": 7,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.384615384615384
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed7:ratio:all_classic:classic",
+      "seed": 7,
+      "rule": "ratio",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed7:quantile:all_native:native_only",
+      "seed": 7,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.190807785564333
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed7:quantile:all_native:or_fallback",
+      "seed": 7,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.190807785564333
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed7:ratio:all_native:native_only",
+      "seed": 7,
+      "rule": "ratio",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed7:quantile:dual_export:or_fallback",
+      "seed": 7,
+      "rule": "quantile",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.384615384615384
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed7:ratio:dual_export:or_fallback",
+      "seed": 7,
+      "rule": "ratio",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed7:quantile:partial_dual_export:or_fallback",
+      "seed": 7,
+      "rule": "quantile",
+      "scenario": "partial_dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.384615384615384
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed7:quantile:partial_rollout:or_fallback",
+      "seed": 7,
+      "rule": "quantile",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.3999999999999995
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed8:quantile:all_classic:classic",
+      "seed": 8,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.46065573770491797
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed8:quantile:all_classic:or_fallback",
+      "seed": 8,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.46065573770491797
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed8:ratio:all_classic:classic",
+      "seed": 8,
+      "rule": "ratio",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed8:quantile:all_native:native_only",
+      "seed": 8,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.44832689402627146
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed8:quantile:all_native:or_fallback",
+      "seed": 8,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.44832689402627146
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed8:ratio:all_native:native_only",
+      "seed": 8,
+      "rule": "ratio",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed8:quantile:dual_export:or_fallback",
+      "seed": 8,
+      "rule": "quantile",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.46065573770491797
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed8:ratio:dual_export:or_fallback",
+      "seed": 8,
+      "rule": "ratio",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 1.0,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed8:quantile:partial_dual_export:or_fallback",
+      "seed": 8,
+      "rule": "quantile",
+      "scenario": "partial_dual_export",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.46065573770491797
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed8:quantile:partial_rollout:or_fallback",
+      "seed": 8,
+      "rule": "quantile",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "population_kind": "fast",
+      "truth_value": 0.5,
+      "truth_decision": "no_fire",
+      "observed_decision": "no_fire",
+      "observed_values": [
+        0.45199999999999996
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed9:quantile:all_classic:classic",
+      "seed": 9,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.445333333333333
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed9:quantile:all_classic:or_fallback",
+      "seed": 9,
+      "rule": "quantile",
+      "scenario": "all_classic",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.445333333333333
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed9:ratio:all_classic:classic",
+      "seed": 9,
+      "rule": "ratio",
+      "scenario": "all_classic",
+      "variant": "classic",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed9:quantile:all_native:native_only",
+      "seed": 9,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.2668661504155825
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed9:quantile:all_native:or_fallback",
+      "seed": 9,
+      "rule": "quantile",
+      "scenario": "all_native",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.2668661504155825
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed9:ratio:all_native:native_only",
+      "seed": 9,
+      "rule": "ratio",
+      "scenario": "all_native",
+      "variant": "native_only",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed9:quantile:dual_export:or_fallback",
+      "seed": 9,
+      "rule": "quantile",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.445333333333333
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed9:ratio:dual_export:or_fallback",
+      "seed": 9,
+      "rule": "ratio",
+      "scenario": "dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 0.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed9:quantile:partial_dual_export:or_fallback",
+      "seed": 9,
+      "rule": "quantile",
+      "scenario": "partial_dual_export",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.445333333333333
+      ],
+      "passed": true
+    },
+    {
+      "control_id": "seed9:quantile:partial_rollout:or_fallback",
+      "seed": 9,
+      "rule": "quantile",
+      "scenario": "partial_rollout",
+      "variant": "or_fallback",
+      "population_kind": "slow",
+      "truth_value": 8.0,
+      "truth_decision": "fire",
+      "observed_decision": "fire",
+      "observed_values": [
+        7.437837837837838
+      ],
+      "passed": true
+    }
+  ]
+}

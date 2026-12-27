@@ -1,0 +1,1497 @@
+{
+  "summary": {
+    "total_rules_scanned": 166,
+    "histogram_dependent_rules": 40,
+    "unique_histogram_expressions": 39,
+    "auto_rewritable_unique_expressions": 20,
+    "manual_migration_unique_expressions": 19,
+    "shape_counts": {
+      "bucket_ratio_or_selector": 15,
+      "bucket_recording": 2,
+      "or_fallback_candidate": 8,
+      "quantile": 22
+    },
+    "sources": [
+      "helm-etcd",
+      "helm-kubelet",
+      "kube-prometheus-controlplane"
+    ],
+    "histogram_function_counts": {
+      "histogram_quantile": 22
+    }
+  },
+  "sources": [
+    {
+      "key": "kube-prometheus-controlplane",
+      "repo": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "local": "corpus/upstream/kube-prometheus/kubernetesControlPlane-prometheusRule.yaml",
+      "license": "Apache-2.0",
+      "license_local": "corpus/upstream/kube-prometheus/LICENSE",
+      "format": "prometheus_rule_crd",
+      "sha256": "91de56b81c6af58bb90cfaa0dad197aa439279547087fcc4e35a834f3a15d93f",
+      "license_sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "fetched": "2026-12-27"
+    },
+    {
+      "key": "helm-kubelet",
+      "repo": "prometheus-community/helm-charts",
+      "commit": "568c447c2b567689334aee6e18fcc9015f75fa86",
+      "path": "charts/kube-prometheus-stack/templates/prometheus/rules-1.14/kubernetes-system-kubelet.yaml",
+      "local": "corpus/upstream/helm-charts/kubernetes-system-kubelet.yaml",
+      "license": "Apache-2.0",
+      "license_local": "corpus/upstream/helm-charts/LICENSE",
+      "format": "helm_template",
+      "sha256": "e0512846981bc34841371068bb977b58ac6ef7dd06107c993a38b62b7e1076af",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "fetched": "2026-12-27"
+    },
+    {
+      "key": "helm-etcd",
+      "repo": "prometheus-community/helm-charts",
+      "commit": "568c447c2b567689334aee6e18fcc9015f75fa86",
+      "path": "charts/kube-prometheus-stack/templates/prometheus/rules-1.14/etcd.yaml",
+      "local": "corpus/upstream/helm-charts/etcd.yaml",
+      "license": "Apache-2.0",
+      "license_local": "corpus/upstream/helm-charts/LICENSE",
+      "format": "helm_template",
+      "sha256": "9f92ddd8bf9b5afeec8fa8af99ee4ad4a49ba0f5d4335c08c664b029ce4932a1",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "fetched": "2026-12-27"
+    }
+  ],
+  "histogram_rules": [
+    {
+      "id": "kube-prometheus-controlplane:kubernetes-system-apiserver:KubeClientCertificateExpiration:1",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kubernetes-system-apiserver",
+      "name": "KubeClientCertificateExpiration",
+      "rule_type": "alert",
+      "expr": "histogram_quantile(0.01, sum without (namespace, service, endpoint) (rate(apiserver_client_certificate_expiration_seconds_bucket{job=\"apiserver\"}[5m]))) < 604800\nand\non(job, cluster, instance) apiserver_client_certificate_expiration_seconds_count{job=\"apiserver\"} > 0",
+      "expr_sha256_short": "daa45d066d36",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": "5m",
+      "labels": {
+        "severity": "warning"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "apiserver_client_certificate_expiration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_client_certificate_expiration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "histogram_quantile argument is not a simple suffix-drop rewrite"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kubernetes-system-apiserver:KubeClientCertificateExpiration:2",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kubernetes-system-apiserver",
+      "name": "KubeClientCertificateExpiration",
+      "rule_type": "alert",
+      "expr": "histogram_quantile(0.01, sum without (namespace, service, endpoint) (rate(apiserver_client_certificate_expiration_seconds_bucket{job=\"apiserver\"}[5m]))) < 86400\nand\non(job, cluster, instance) apiserver_client_certificate_expiration_seconds_count{job=\"apiserver\"} > 0",
+      "expr_sha256_short": "560cb552781a",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": "5m",
+      "labels": {
+        "severity": "critical"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "apiserver_client_certificate_expiration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_client_certificate_expiration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "histogram_quantile argument is not a simple suffix-drop rewrite"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kubernetes-system-kubelet:KubeletPodStartUpLatencyHigh:8",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kubernetes-system-kubelet",
+      "name": "KubeletPodStartUpLatencyHigh",
+      "rule_type": "alert",
+      "expr": "histogram_quantile(0.99,\n  sum by (cluster, instance, le) (\n    topk by (cluster, instance, le, operation_type) (1,\n      rate(kubelet_pod_worker_duration_seconds_bucket{job=\"kubelet\", metrics_path=\"/metrics\"}[5m])\n    )\n  )\n)\n* on(cluster, instance) group_left(node)\ntopk by (cluster, instance, node) (1,\n  kubelet_node_name{job=\"kubelet\", metrics_path=\"/metrics\"}\n)\n> 60",
+      "expr_sha256_short": "9297557e7e9f",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": "15m",
+      "labels": {
+        "severity": "warning"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "kubelet_pod_worker_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, sum by (cluster, instance) (topk by (cluster, instance, operation_type) (1,\n rate(kubelet_pod_worker_duration_seconds{job=\"kubelet\", metrics_path=\"/metrics\"}[5m]))))\n* on(cluster, instance) group_left(node)\ntopk by (cluster, instance, node) (1,\n  kubelet_node_name{job=\"kubelet\", metrics_path=\"/metrics\"}\n)\n> 60",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-availability.rules:cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase1h:4",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-availability.rules",
+      "name": "cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase1h",
+      "rule_type": "record",
+      "expr": "sum by (cluster, verb, scope, le) (increase(apiserver_request_sli_duration_seconds_bucket[1h]))",
+      "expr_sha256_short": "23824e439c30",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {},
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "bucket_recording"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-availability.rules:cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d:5",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-availability.rules",
+      "name": "cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d",
+      "rule_type": "record",
+      "expr": "sum by (cluster, verb, scope, le) (avg_over_time(cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase1h[30d]) * 24 * 30)",
+      "expr_sha256_short": "23b01466edad",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {},
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "cluster_verb_scope_le:apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "bucket_recording"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-availability.rules:cluster_verb_scope:apiserver_request_sli_duration_seconds_count:increase1h:6",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-availability.rules",
+      "name": "cluster_verb_scope:apiserver_request_sli_duration_seconds_count:increase1h",
+      "rule_type": "record",
+      "expr": "sum by (cluster, verb, scope) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase1h{le=\"+Inf\"})",
+      "expr_sha256_short": "5479bf899a9f",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {},
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "cluster_verb_scope_le:apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": true,
+      "has_division": false,
+      "shapes": [
+        "bucket_ratio_or_selector"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-availability.rules:cluster_verb_scope:apiserver_request_sli_duration_seconds_count:increase30d:7",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-availability.rules",
+      "name": "cluster_verb_scope:apiserver_request_sli_duration_seconds_count:increase30d",
+      "rule_type": "record",
+      "expr": "sum by (cluster, verb, scope) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d{le=\"+Inf\"})",
+      "expr_sha256_short": "f418a5c2a56d",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {},
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "cluster_verb_scope_le:apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": true,
+      "has_division": false,
+      "shapes": [
+        "bucket_ratio_or_selector"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-availability.rules:apiserver_request:availability30d:8",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-availability.rules",
+      "name": "apiserver_request:availability30d",
+      "rule_type": "record",
+      "expr": "1 - (\n  (\n    # write too slow\n    sum by (cluster) (cluster_verb_scope:apiserver_request_sli_duration_seconds_count:increase30d{verb=~\"POST|PUT|PATCH|DELETE\"})\n    -\n    sum by (cluster) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d{verb=~\"POST|PUT|PATCH|DELETE\",le=~\"1(\\\\.0)?\"} or vector(0))\n  ) +\n  (\n    # read too slow\n    sum by (cluster) (cluster_verb_scope:apiserver_request_sli_duration_seconds_count:increase30d{verb=~\"LIST|GET\"})\n    -\n    (\n      sum by (cluster) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d{verb=~\"LIST|GET\",scope=~\"resource|\",le=~\"1(\\\\.0)?\"} or vector(0))\n      +\n      sum by (cluster) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d{verb=~\"LIST|GET\",scope=\"namespace\",le=~\"5(\\\\.0)?\"} or vector(0))\n      +\n      sum by (cluster) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d{verb=~\"LIST|GET\",scope=\"cluster\",le=~\"30(\\\\.0)?\"} or vector(0))\n    )\n  ) +\n  # errors\n  sum by (cluster) (code:apiserver_request_total:increase30d{code=~\"5..\"} or vector(0))\n)\n/\nsum by (cluster) (code:apiserver_request_total:increase30d)",
+      "expr_sha256_short": "981d2332f7c0",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "all"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "cluster_verb_scope_le:apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "cluster_verb_scope:apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": true,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector",
+        "or_fallback_candidate"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-availability.rules:apiserver_request:availability30d:9",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-availability.rules",
+      "name": "apiserver_request:availability30d",
+      "rule_type": "record",
+      "expr": "1 - (\n  sum by (cluster) (cluster_verb_scope:apiserver_request_sli_duration_seconds_count:increase30d{verb=~\"LIST|GET\"})\n  -\n  (\n    # too slow\n    sum by (cluster) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d{verb=~\"LIST|GET\",scope=~\"resource|\",le=~\"1(\\\\.0)?\"} or vector(0))\n    +\n    sum by (cluster) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d{verb=~\"LIST|GET\",scope=\"namespace\",le=~\"5(\\\\.0)?\"} or vector(0))\n    +\n    sum by (cluster) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d{verb=~\"LIST|GET\",scope=\"cluster\",le=~\"30(\\\\.0)?\"} or vector(0))\n  )\n  +\n  # errors\n  sum by (cluster) (code:apiserver_request_total:increase30d{verb=\"read\",code=~\"5..\"} or vector(0))\n)\n/\nsum by (cluster) (code:apiserver_request_total:increase30d{verb=\"read\"})",
+      "expr_sha256_short": "a0456427a9fe",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "read"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "cluster_verb_scope_le:apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "cluster_verb_scope:apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": true,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector",
+        "or_fallback_candidate"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-availability.rules:apiserver_request:availability30d:10",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-availability.rules",
+      "name": "apiserver_request:availability30d",
+      "rule_type": "record",
+      "expr": "1 - (\n  (\n    # too slow\n    sum by (cluster) (cluster_verb_scope:apiserver_request_sli_duration_seconds_count:increase30d{verb=~\"POST|PUT|PATCH|DELETE\"})\n    -\n    sum by (cluster) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d{verb=~\"POST|PUT|PATCH|DELETE\",le=~\"1(\\\\.0)?\"} or vector(0))\n  )\n  +\n  # errors\n  sum by (cluster) (code:apiserver_request_total:increase30d{verb=\"write\",code=~\"5..\"} or vector(0))\n)\n/\nsum by (cluster) (code:apiserver_request_total:increase30d{verb=\"write\"})",
+      "expr_sha256_short": "ebf9731685ad",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "write"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "cluster_verb_scope_le:apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "cluster_verb_scope:apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": true,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector",
+        "or_fallback_candidate"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-burnrate.rules:cluster_verb:apiserver_request_sli_bad_events:rate5m:1",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-burnrate.rules",
+      "name": "cluster_verb:apiserver_request_sli_bad_events:rate5m",
+      "rule_type": "record",
+      "expr": "(\n  (\n    # too slow\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_count{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\"}[5m]))\n    -\n    (\n      (\n        sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=~\"resource|\",le=~\"1(\\\\.0)?\"}[5m]))\n        or\n        vector(0)\n      )\n      +\n      sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=\"namespace\",le=~\"5(\\\\.0)?\"}[5m]))\n      +\n      sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=\"cluster\",le=~\"30(\\\\.0)?\"}[5m]))\n    )\n  )\n  +\n  # errors\n  sum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"LIST|GET\",code=~\"5..\"}[5m]))\n)",
+      "expr_sha256_short": "de63dfedcefd",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "read"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": true,
+      "has_le_matcher": true,
+      "has_division": false,
+      "shapes": [
+        "bucket_ratio_or_selector",
+        "or_fallback_candidate"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-burnrate.rules:cluster_verb:apiserver_request_sli_bad_events:rate5m:2",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-burnrate.rules",
+      "name": "cluster_verb:apiserver_request_sli_bad_events:rate5m",
+      "rule_type": "record",
+      "expr": "(\n  (\n    # too slow\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_count{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\"}[5m]))\n    -\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\",le=~\"1(\\\\.0)?\"}[5m]))\n  )\n  +\n  # errors\n  sum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",code=~\"5..\"}[5m]))\n)",
+      "expr_sha256_short": "aa8d4703bfd9",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "write"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": true,
+      "has_division": false,
+      "shapes": [
+        "bucket_ratio_or_selector"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-burnrate.rules:apiserver_request:burnrate1h:6",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-burnrate.rules",
+      "name": "apiserver_request:burnrate1h",
+      "rule_type": "record",
+      "expr": "(\n  (\n    # too slow\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_count{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\"}[1h]))\n    -\n    (\n      (\n        sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=~\"resource|\",le=~\"1(\\\\.0)?\"}[1h]))\n        or\n        vector(0)\n      )\n      +\n      sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=\"namespace\",le=~\"5(\\\\.0)?\"}[1h]))\n      +\n      sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=\"cluster\",le=~\"30(\\\\.0)?\"}[1h]))\n    )\n  )\n  +\n  # errors\n  sum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"LIST|GET\",code=~\"5..\"}[1h]))\n)\n/\nsum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"LIST|GET\"}[1h]))",
+      "expr_sha256_short": "fdfb3085d4ee",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "read"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": true,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector",
+        "or_fallback_candidate"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-burnrate.rules:apiserver_request:burnrate1h:7",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-burnrate.rules",
+      "name": "apiserver_request:burnrate1h",
+      "rule_type": "record",
+      "expr": "(\n  (\n    # too slow\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_count{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\"}[1h]))\n    -\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\",le=~\"1(\\\\.0)?\"}[1h]))\n  )\n  +\n  # errors\n  sum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",code=~\"5..\"}[1h]))\n)\n/\nsum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\"}[1h]))",
+      "expr_sha256_short": "9a58f3fbd20f",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "write"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-burnrate.rules:apiserver_request:burnrate2h:8",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-burnrate.rules",
+      "name": "apiserver_request:burnrate2h",
+      "rule_type": "record",
+      "expr": "(\n  (\n    # too slow\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_count{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\"}[2h]))\n    -\n    (\n      (\n        sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=~\"resource|\",le=~\"1(\\\\.0)?\"}[2h]))\n        or\n        vector(0)\n      )\n      +\n      sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=\"namespace\",le=~\"5(\\\\.0)?\"}[2h]))\n      +\n      sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=\"cluster\",le=~\"30(\\\\.0)?\"}[2h]))\n    )\n  )\n  +\n  # errors\n  sum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"LIST|GET\",code=~\"5..\"}[2h]))\n)\n/\nsum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"LIST|GET\"}[2h]))",
+      "expr_sha256_short": "1a8a9c787e03",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "read"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": true,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector",
+        "or_fallback_candidate"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-burnrate.rules:apiserver_request:burnrate2h:9",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-burnrate.rules",
+      "name": "apiserver_request:burnrate2h",
+      "rule_type": "record",
+      "expr": "(\n  (\n    # too slow\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_count{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\"}[2h]))\n    -\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\",le=~\"1(\\\\.0)?\"}[2h]))\n  )\n  +\n  # errors\n  sum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",code=~\"5..\"}[2h]))\n)\n/\nsum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\"}[2h]))",
+      "expr_sha256_short": "fee58e92f4d5",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "write"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-burnrate.rules:apiserver_request:burnrate30m:10",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-burnrate.rules",
+      "name": "apiserver_request:burnrate30m",
+      "rule_type": "record",
+      "expr": "(\n  (\n    # too slow\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_count{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\"}[30m]))\n    -\n    (\n      (\n        sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=~\"resource|\",le=~\"1(\\\\.0)?\"}[30m]))\n        or\n        vector(0)\n      )\n      +\n      sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=\"namespace\",le=~\"5(\\\\.0)?\"}[30m]))\n      +\n      sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=\"cluster\",le=~\"30(\\\\.0)?\"}[30m]))\n    )\n  )\n  +\n  # errors\n  sum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"LIST|GET\",code=~\"5..\"}[30m]))\n)\n/\nsum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"LIST|GET\"}[30m]))",
+      "expr_sha256_short": "e4d64c39fa15",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "read"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": true,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector",
+        "or_fallback_candidate"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-burnrate.rules:apiserver_request:burnrate30m:11",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-burnrate.rules",
+      "name": "apiserver_request:burnrate30m",
+      "rule_type": "record",
+      "expr": "(\n  (\n    # too slow\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_count{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\"}[30m]))\n    -\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\",le=~\"1(\\\\.0)?\"}[30m]))\n  )\n  +\n  # errors\n  sum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",code=~\"5..\"}[30m]))\n)\n/\nsum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\"}[30m]))",
+      "expr_sha256_short": "e1da053ad703",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "write"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-burnrate.rules:apiserver_request:burnrate6h:12",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-burnrate.rules",
+      "name": "apiserver_request:burnrate6h",
+      "rule_type": "record",
+      "expr": "(\n  (\n    # too slow\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_count{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\"}[6h]))\n    -\n    (\n      (\n        sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=~\"resource|\",le=~\"1(\\\\.0)?\"}[6h]))\n        or\n        vector(0)\n      )\n      +\n      sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=\"namespace\",le=~\"5(\\\\.0)?\"}[6h]))\n      +\n      sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\",scope=\"cluster\",le=~\"30(\\\\.0)?\"}[6h]))\n    )\n  )\n  +\n  # errors\n  sum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"LIST|GET\",code=~\"5..\"}[6h]))\n)\n/\nsum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"LIST|GET\"}[6h]))",
+      "expr_sha256_short": "86e2ed0135f5",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "read"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": true,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector",
+        "or_fallback_candidate"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-burnrate.rules:apiserver_request:burnrate6h:13",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-burnrate.rules",
+      "name": "apiserver_request:burnrate6h",
+      "rule_type": "record",
+      "expr": "(\n  (\n    # too slow\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_count{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\"}[6h]))\n    -\n    sum by (cluster) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\",le=~\"1(\\\\.0)?\"}[6h]))\n  )\n  +\n  # errors\n  sum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",code=~\"5..\"}[6h]))\n)\n/\nsum by (cluster) (rate(apiserver_request_total{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\"}[6h]))",
+      "expr_sha256_short": "683894bdf7d2",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "verb": "write"
+      },
+      "histogram_dependent": true,
+      "functions": [],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": true,
+      "has_division": true,
+      "shapes": [
+        "bucket_ratio_or_selector"
+      ],
+      "auto_rewritable": false,
+      "native_rewrite": null,
+      "reasons": [
+        "uses classic histogram outside histogram_quantile (le-selector/bucket-recording pattern)"
+      ]
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-histogram.rules:cluster_quantile:apiserver_request_sli_duration_seconds:histogram_quantile:1",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-histogram.rules",
+      "name": "cluster_quantile:apiserver_request_sli_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.99, sum by (cluster, le, resource) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\"}[5m]))) > 0",
+      "expr_sha256_short": "f06d8999e144",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.99",
+        "verb": "read"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, sum by (cluster, resource) (rate(apiserver_request_sli_duration_seconds{job=\"apiserver\",verb=~\"LIST|GET\",subresource!~\"proxy|attach|log|exec|portforward\"}[5m]))) > 0",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-apiserver-histogram.rules:cluster_quantile:apiserver_request_sli_duration_seconds:histogram_quantile:2",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-apiserver-histogram.rules",
+      "name": "cluster_quantile:apiserver_request_sli_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.99, sum by (cluster, le, resource) (rate(apiserver_request_sli_duration_seconds_bucket{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\"}[5m]))) > 0",
+      "expr_sha256_short": "5e0cb1637a0a",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.99",
+        "verb": "write"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "apiserver_request_sli_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, sum by (cluster, resource) (rate(apiserver_request_sli_duration_seconds{job=\"apiserver\",verb=~\"POST|PUT|PATCH|DELETE\",subresource!~\"proxy|attach|log|exec|portforward\"}[5m]))) > 0",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-scheduler.rules:cluster_quantile:scheduler_scheduling_attempt_duration_seconds:histogram_quantile:1",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-scheduler.rules",
+      "name": "cluster_quantile:scheduler_scheduling_attempt_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.99, sum(rate(scheduler_scheduling_attempt_duration_seconds_bucket{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "expr_sha256_short": "87bdaf5df0c4",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.99"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "scheduler_scheduling_attempt_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, sum(rate(scheduler_scheduling_attempt_duration_seconds{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-scheduler.rules:cluster_quantile:scheduler_scheduling_algorithm_duration_seconds:histogram_quantile:2",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-scheduler.rules",
+      "name": "cluster_quantile:scheduler_scheduling_algorithm_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.99, sum(rate(scheduler_scheduling_algorithm_duration_seconds_bucket{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "expr_sha256_short": "c553f1f73b4b",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.99"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "scheduler_scheduling_algorithm_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, sum(rate(scheduler_scheduling_algorithm_duration_seconds{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-scheduler.rules:cluster_quantile:scheduler_pod_scheduling_sli_duration_seconds:histogram_quantile:3",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-scheduler.rules",
+      "name": "cluster_quantile:scheduler_pod_scheduling_sli_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.99, sum(rate(scheduler_pod_scheduling_sli_duration_seconds_bucket{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "expr_sha256_short": "86f34489c7a0",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.99"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "scheduler_pod_scheduling_sli_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, sum(rate(scheduler_pod_scheduling_sli_duration_seconds{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-scheduler.rules:cluster_quantile:scheduler_scheduling_attempt_duration_seconds:histogram_quantile:4",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-scheduler.rules",
+      "name": "cluster_quantile:scheduler_scheduling_attempt_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.9, sum(rate(scheduler_scheduling_attempt_duration_seconds_bucket{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "expr_sha256_short": "758c73e27567",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.9"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "scheduler_scheduling_attempt_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.9, sum(rate(scheduler_scheduling_attempt_duration_seconds{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-scheduler.rules:cluster_quantile:scheduler_scheduling_algorithm_duration_seconds:histogram_quantile:5",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-scheduler.rules",
+      "name": "cluster_quantile:scheduler_scheduling_algorithm_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.9, sum(rate(scheduler_scheduling_algorithm_duration_seconds_bucket{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "expr_sha256_short": "8943a3741752",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.9"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "scheduler_scheduling_algorithm_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.9, sum(rate(scheduler_scheduling_algorithm_duration_seconds{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-scheduler.rules:cluster_quantile:scheduler_pod_scheduling_sli_duration_seconds:histogram_quantile:6",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-scheduler.rules",
+      "name": "cluster_quantile:scheduler_pod_scheduling_sli_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.9, sum(rate(scheduler_pod_scheduling_sli_duration_seconds_bucket{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "expr_sha256_short": "939a055f316c",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.9"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "scheduler_pod_scheduling_sli_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.9, sum(rate(scheduler_pod_scheduling_sli_duration_seconds{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-scheduler.rules:cluster_quantile:scheduler_scheduling_attempt_duration_seconds:histogram_quantile:7",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-scheduler.rules",
+      "name": "cluster_quantile:scheduler_scheduling_attempt_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.5, sum(rate(scheduler_scheduling_attempt_duration_seconds_bucket{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "expr_sha256_short": "d1dc8ee425fe",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.5"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "scheduler_scheduling_attempt_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.5, sum(rate(scheduler_scheduling_attempt_duration_seconds{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-scheduler.rules:cluster_quantile:scheduler_scheduling_algorithm_duration_seconds:histogram_quantile:8",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-scheduler.rules",
+      "name": "cluster_quantile:scheduler_scheduling_algorithm_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.5, sum(rate(scheduler_scheduling_algorithm_duration_seconds_bucket{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "expr_sha256_short": "e85b94f03e9e",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.5"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "scheduler_scheduling_algorithm_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.5, sum(rate(scheduler_scheduling_algorithm_duration_seconds{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kube-scheduler.rules:cluster_quantile:scheduler_pod_scheduling_sli_duration_seconds:histogram_quantile:9",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kube-scheduler.rules",
+      "name": "cluster_quantile:scheduler_pod_scheduling_sli_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(0.5, sum(rate(scheduler_pod_scheduling_sli_duration_seconds_bucket{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "expr_sha256_short": "302fd2bebe64",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.5"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "scheduler_pod_scheduling_sli_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.5, sum(rate(scheduler_pod_scheduling_sli_duration_seconds{job=\"kube-scheduler\"}[5m])) without(instance, pod))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kubelet.rules:node_quantile:kubelet_pleg_relist_duration_seconds:histogram_quantile:1",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kubelet.rules",
+      "name": "node_quantile:kubelet_pleg_relist_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(\n  0.99,\n  sum(rate(kubelet_pleg_relist_duration_seconds_bucket{job=\"kubelet\", metrics_path=\"/metrics\"}[5m])) by (cluster, instance, le)\n  * on(cluster, instance) group_left (node)\n  max by (cluster, instance, node) (kubelet_node_name{job=\"kubelet\", metrics_path=\"/metrics\"})\n)",
+      "expr_sha256_short": "1d285ac80829",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.99"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "kubelet_pleg_relist_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, sum(rate(kubelet_pleg_relist_duration_seconds{job=\"kubelet\", metrics_path=\"/metrics\"}[5m])) by (cluster, instance)\n * on(cluster, instance) group_left (node)\n max by (cluster, instance, node) (kubelet_node_name{job=\"kubelet\", metrics_path=\"/metrics\"}))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kubelet.rules:node_quantile:kubelet_pleg_relist_duration_seconds:histogram_quantile:2",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kubelet.rules",
+      "name": "node_quantile:kubelet_pleg_relist_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(\n  0.9,\n  sum(rate(kubelet_pleg_relist_duration_seconds_bucket{job=\"kubelet\", metrics_path=\"/metrics\"}[5m])) by (cluster, instance, le)\n  * on(cluster, instance) group_left (node)\n  max by (cluster, instance, node) (kubelet_node_name{job=\"kubelet\", metrics_path=\"/metrics\"})\n)",
+      "expr_sha256_short": "085f247411fc",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.9"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "kubelet_pleg_relist_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.9, sum(rate(kubelet_pleg_relist_duration_seconds{job=\"kubelet\", metrics_path=\"/metrics\"}[5m])) by (cluster, instance)\n * on(cluster, instance) group_left (node)\n max by (cluster, instance, node) (kubelet_node_name{job=\"kubelet\", metrics_path=\"/metrics\"}))",
+      "reasons": []
+    },
+    {
+      "id": "kube-prometheus-controlplane:kubelet.rules:node_quantile:kubelet_pleg_relist_duration_seconds:histogram_quantile:3",
+      "source": "kube-prometheus-controlplane",
+      "repository": "prometheus-operator/kube-prometheus",
+      "commit": "54a465834112664de359c82a1c5d117a580dc97e",
+      "source_path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+      "group": "kubelet.rules",
+      "name": "node_quantile:kubelet_pleg_relist_duration_seconds:histogram_quantile",
+      "rule_type": "record",
+      "expr": "histogram_quantile(\n  0.5,\n  sum(rate(kubelet_pleg_relist_duration_seconds_bucket{job=\"kubelet\", metrics_path=\"/metrics\"}[5m])) by (cluster, instance, le)\n  * on(cluster, instance) group_left (node)\n  max by (cluster, instance, node) (kubelet_node_name{job=\"kubelet\", metrics_path=\"/metrics\"})\n)",
+      "expr_sha256_short": "e13705ae178b",
+      "sanitized": false,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {
+        "quantile": "0.5"
+      },
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "kubelet_pleg_relist_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.5, sum(rate(kubelet_pleg_relist_duration_seconds{job=\"kubelet\", metrics_path=\"/metrics\"}[5m])) by (cluster, instance)\n * on(cluster, instance) group_left (node)\n max by (cluster, instance, node) (kubelet_node_name{job=\"kubelet\", metrics_path=\"/metrics\"}))",
+      "reasons": []
+    },
+    {
+      "id": "helm-etcd:etcd:etcdGRPCRequestsSlow:7",
+      "source": "helm-etcd",
+      "repository": "prometheus-community/helm-charts",
+      "commit": "568c447c2b567689334aee6e18fcc9015f75fa86",
+      "source_path": "charts/kube-prometheus-stack/templates/prometheus/rules-1.14/etcd.yaml",
+      "group": "etcd",
+      "name": "etcdGRPCRequestsSlow",
+      "rule_type": "alert",
+      "expr": "histogram_quantile(0.99, sum(rate(grpc_server_handling_seconds_bucket{job=~\".*etcd.*\", grpc_method!=\"Defragment\", grpc_type=\"unary\"}[5m])) without(grpc_type)) > 0.15",
+      "expr_sha256_short": "a1eae87fd80a",
+      "sanitized": true,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {},
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "grpc_server_handling_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, sum(rate(grpc_server_handling_seconds{job=~\".*etcd.*\", grpc_method!=\"Defragment\", grpc_type=\"unary\"}[5m])) without(grpc_type)) > 0.15",
+      "reasons": []
+    },
+    {
+      "id": "helm-etcd:etcd:etcdMemberCommunicationSlow:8",
+      "source": "helm-etcd",
+      "repository": "prometheus-community/helm-charts",
+      "commit": "568c447c2b567689334aee6e18fcc9015f75fa86",
+      "source_path": "charts/kube-prometheus-stack/templates/prometheus/rules-1.14/etcd.yaml",
+      "group": "etcd",
+      "name": "etcdMemberCommunicationSlow",
+      "rule_type": "alert",
+      "expr": "histogram_quantile(0.99, rate(etcd_network_peer_round_trip_time_seconds_bucket{job=~\".*etcd.*\"}[5m])) > 0.15",
+      "expr_sha256_short": "4a2bef2b40e2",
+      "sanitized": true,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {},
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "etcd_network_peer_round_trip_time_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, rate(etcd_network_peer_round_trip_time_seconds{job=~\".*etcd.*\"}[5m])) > 0.15",
+      "reasons": []
+    },
+    {
+      "id": "helm-etcd:etcd:etcdHighFsyncDurations:10",
+      "source": "helm-etcd",
+      "repository": "prometheus-community/helm-charts",
+      "commit": "568c447c2b567689334aee6e18fcc9015f75fa86",
+      "source_path": "charts/kube-prometheus-stack/templates/prometheus/rules-1.14/etcd.yaml",
+      "group": "etcd",
+      "name": "etcdHighFsyncDurations",
+      "rule_type": "alert",
+      "expr": "histogram_quantile(0.99, rate(etcd_disk_wal_fsync_duration_seconds_bucket{job=~\".*etcd.*\"}[5m])) > 0.5",
+      "expr_sha256_short": "0ea3fe5e2105",
+      "sanitized": true,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {},
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "etcd_disk_wal_fsync_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, rate(etcd_disk_wal_fsync_duration_seconds{job=~\".*etcd.*\"}[5m])) > 0.5",
+      "reasons": []
+    },
+    {
+      "id": "helm-etcd:etcd:etcdHighFsyncDurations:11",
+      "source": "helm-etcd",
+      "repository": "prometheus-community/helm-charts",
+      "commit": "568c447c2b567689334aee6e18fcc9015f75fa86",
+      "source_path": "charts/kube-prometheus-stack/templates/prometheus/rules-1.14/etcd.yaml",
+      "group": "etcd",
+      "name": "etcdHighFsyncDurations",
+      "rule_type": "alert",
+      "expr": "histogram_quantile(0.99, rate(etcd_disk_wal_fsync_duration_seconds_bucket{job=~\".*etcd.*\"}[5m])) > 1",
+      "expr_sha256_short": "bef891a5a154",
+      "sanitized": true,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {},
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "etcd_disk_wal_fsync_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, rate(etcd_disk_wal_fsync_duration_seconds{job=~\".*etcd.*\"}[5m])) > 1",
+      "reasons": []
+    },
+    {
+      "id": "helm-etcd:etcd:etcdHighCommitDurations:12",
+      "source": "helm-etcd",
+      "repository": "prometheus-community/helm-charts",
+      "commit": "568c447c2b567689334aee6e18fcc9015f75fa86",
+      "source_path": "charts/kube-prometheus-stack/templates/prometheus/rules-1.14/etcd.yaml",
+      "group": "etcd",
+      "name": "etcdHighCommitDurations",
+      "rule_type": "alert",
+      "expr": "histogram_quantile(0.99, rate(etcd_disk_backend_commit_duration_seconds_bucket{job=~\".*etcd.*\"}[5m])) > 0.25",
+      "expr_sha256_short": "c213a5ad0bee",
+      "sanitized": true,
+      "dedupe_of": null,
+      "for": null,
+      "labels": {},
+      "histogram_dependent": true,
+      "functions": [
+        "histogram_quantile"
+      ],
+      "bucket_metrics": [
+        "etcd_disk_backend_commit_duration_seconds"
+      ],
+      "count_metrics": [],
+      "sum_metrics": [],
+      "has_or": false,
+      "has_le_matcher": false,
+      "has_division": false,
+      "shapes": [
+        "quantile"
+      ],
+      "auto_rewritable": true,
+      "native_rewrite": "histogram_quantile(0.99, rate(etcd_disk_backend_commit_duration_seconds{job=~\".*etcd.*\"}[5m])) > 0.25",
+      "reasons": []
+    }
+  ],
+  "all_rules_count": 166
+}

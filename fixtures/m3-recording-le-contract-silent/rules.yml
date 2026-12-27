@@ -1,0 +1,12 @@
+groups:
+- name: bucket-shift-m3-recording-le-contract-silent
+  rules:
+  - record: job_le:sli_request_duration_seconds_bucket:increase5m
+    expr: sum by (job) (increase(sli_request_duration_seconds{job="sli"}[5m]))
+  - alert: SLISlowBurnHigh
+    expr: (1 - (sum by (job) (job_le:sli_request_duration_seconds_bucket:increase5m{le="1"}) / sum by (job) (job_le:sli_request_duration_seconds_bucket:increase5m{le="+Inf"})))
+      > 0.1
+    labels:
+      severity: critical
+    annotations:
+      summary: slow request share above 0.1

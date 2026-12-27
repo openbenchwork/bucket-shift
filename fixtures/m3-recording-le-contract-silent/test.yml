@@ -1,0 +1,18 @@
+rule_files:
+- rules.yml
+evaluation_interval: 1m
+tests:
+- interval: 1m
+  input_series:
+  - series: sli_request_duration_seconds{job="sli"}
+    values: '{{schema:0 sum:4 count:1 buckets:[1] offset:2}} {{schema:0 sum:8 count:2 buckets:[2] offset:2}} {{schema:0 sum:12
+      count:3 buckets:[3] offset:2}}'
+  alert_rule_test:
+  - eval_time: 2m
+    alertname: SLISlowBurnHigh
+    exp_alerts:
+    - exp_labels:
+        job: sli
+        severity: critical
+      exp_annotations:
+        summary: slow request share above 0.1
